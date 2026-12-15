@@ -1,0 +1,70 @@
+/* app/globals.css - tailwind to css conversion by Gemini */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* --- Tailwind Directives --- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  @reference 'tailwindcss'; 
+
+  /* Apply the custom font globally */
+  body {
+    font-family: 'Roboto', sans-serif;
+  }
+
+  /* --- Refactored Tailwind Classes for Header --- */
+
+  /* Base Navbar Styling and Layout */
+  .main-navbar {
+    @apply flex items-center justify-between flex-wrap p-6 shadow-lg;
+  }
+
+  /* Logo/Brand Container Layout */
+  .navbar-logo-container {
+    @apply flex items-center flex-shrink-0 text-white mr-6;
+  }
+
+  /* Logo/Brand Typography */
+  .navbar-brand {
+    @apply font-semibold text-xl tracking-tight;
+  }
+
+  /* Link Wrapper Layout (Responsive) */
+  .navbar-links-wrapper {
+    @apply w-full block flex-grow md:flex md:items-center md:w-auto;
+  }
+
+  /* Link Group Layout */
+  .navbar-links-group {
+    @apply text-sm md:flex-grow flex items-center;
+  }
+
+  /* Individual Link Styling (FIXED: Always White, Horizontal) */
+  /* We use the variant approach to override the browser's default purple visited color. */
+  .navbar-link {
+    /* Apply base styling */
+    @apply inline-block mt-0 px-3 py-1;
+    
+    /* Ensure link and visited states are explicitly white */
+    @apply text-white;
+  }
+  
+  /* Apply hover effect specifically */
+  .navbar-link:hover {
+    @apply text-gray-200;
+  }
+  
+  /* Explicitly ensure visited state is white (Targeting the :visited pseudoclass) */
+  .navbar-link:visited, .navbar-brand:visited {
+    @apply text-white;
+  }
+
+
+  /* --- Class for Theme Toggle Button --- */
+  .theme-toggle-button {
+    @apply px-6 py-2 font-semibold text-white bg-slate-600 rounded-lg shadow-md hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 transition duration-150;
+  }
+}
